@@ -1,2 +1,0 @@
-- The application bootstrap follows the standard Vue 3 + Vite pattern: create an app instance in `main.ts`, register plugins via `app.use()`, then mount to a DOM element.
-- Global side effects such as third-party CSS (DevExtreme) and project-wide styles are imported at the top of the entry file before any component code runs.
