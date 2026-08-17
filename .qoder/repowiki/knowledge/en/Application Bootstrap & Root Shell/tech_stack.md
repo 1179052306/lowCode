@@ -1,0 +1,1 @@
+Vue 3 (`createApp`), Vite (client types via `vite/client`), DevExtreme UI framework (light theme CSS), and Vue Router for navigation.

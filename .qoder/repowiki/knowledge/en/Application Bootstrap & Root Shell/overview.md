@@ -1,0 +1,1 @@
+Bootstraps the Vue 3 application by mounting the root component, registering the router, and loading global DevExtreme and project styles.
