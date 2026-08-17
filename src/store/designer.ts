@@ -352,6 +352,30 @@ export function copyNodeToClipboard(id: string): void {
   copyNodesToClipboard([id])
 }
 
+/** 原地复制节点（Ctrl+D，支持多选，副本偏移 24px） */
+export function duplicateNodes(ids: string[]): void {
+  if (!ids.length) return
+  pushHistory()
+  const newIds: string[] = []
+  for (const id of ids) {
+    const found = findNode(designerStore.schema, id)
+    if (!found) continue
+    const copy = cloneNode(found.node)
+    regenerateFieldNames(copy)
+    if (typeof copy.x === 'number') copy.x += 24
+    if (typeof copy.y === 'number') copy.y += 24
+    designerStore.schema.push(copy)
+    newIds.push(copy.id)
+  }
+  if (newIds.length) {
+    designerStore.selectedIds = newIds
+    designerStore.selectedId = newIds[0] ?? null
+  } else {
+    // 没有实际复制任何节点，回滚空快照
+    history.undoStack.pop()
+  }
+}
+
 /** 批量复制节点到内部剪贴板（容器维度：容器连同子树一起复制） */
 export function copyNodesToClipboard(ids: string[]): void {
   const nodes: ComponentSchema[] = []

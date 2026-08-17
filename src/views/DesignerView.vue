@@ -20,6 +20,7 @@ import {
   copyNodesToClipboard,
   cutNodesToClipboard,
   pasteClipboard,
+  duplicateNodes,
   collectAllNodes,
   setSelection,
 } from '@/store/designer'
@@ -63,6 +64,13 @@ function handleKeydown(e: KeyboardEvent): void {
 
   // 以下编辑类快捷键：输入框中不拦截（保留原生复制粘贴等）
   if (isEditing()) return
+
+  // 复制节点：Ctrl+D 原地复制选中节点
+  if (ctrlOrMeta && e.key.toLowerCase() === 'd') {
+    e.preventDefault()
+    duplicateNodes(getSelectionIds())
+    return
+  }
 
   // 全选：Ctrl+A 选中画布上所有节点
   if (ctrlOrMeta && e.key.toLowerCase() === 'a') {
