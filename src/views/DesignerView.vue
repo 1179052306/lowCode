@@ -20,6 +20,8 @@ import {
   copyNodesToClipboard,
   cutNodesToClipboard,
   pasteClipboard,
+  collectAllNodes,
+  setSelection,
 } from '@/store/designer'
 import { savePage, loadLatestPage } from '@/store/persistence'
 import type { PageSchema } from '@/types/schema'
@@ -61,6 +63,16 @@ function handleKeydown(e: KeyboardEvent): void {
 
   // 以下编辑类快捷键：输入框中不拦截（保留原生复制粘贴等）
   if (isEditing()) return
+
+  // 全选：Ctrl+A 选中画布上所有节点
+  if (ctrlOrMeta && e.key.toLowerCase() === 'a') {
+    e.preventDefault()
+    const allNodes = collectAllNodes(designerStore.schema)
+    if (allNodes.length) {
+      setSelection(allNodes.map((n) => n.id))
+    }
+    return
+  }
 
   const selectionIds = getSelectionIds()
   if (!selectionIds.length) return
